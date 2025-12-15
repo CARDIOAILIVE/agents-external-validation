@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 2 External Validation Study | Cardio AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            color: white;
+            padding: 2.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .study-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .study-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #e8ecf1;
+        }
+
+        .section-icon {
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #125c9b;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(18, 92, 155, 0.3);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hero-stat {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .hero-stat-detail {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .progress-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #125c9b;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar-container {
+            background: #e8ecf1;
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: width 1.5s ease-out;
+        }
+
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        .cohort-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cohort-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 5px solid #46bffb;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cohort-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(70, 191, 251, 0.2);
+        }
+
+        .cohort-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #125c9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .cohort-description {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .cohort-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .cohort-stat {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .cohort-stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cohort-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #125c9b;
+        }
+
+        .cohort-progress {
+            background: #e8ecf1;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .cohort-progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #46bffb 0%, #125c9b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .data-elements-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .data-elements-table th {
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .data-elements-table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid #e8ecf1;
+        }
+
+        .data-elements-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-required {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-optional {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-primary {
+            background: #dcfce7;
+            color: #065f46;
+        }
+
+        .badge-secondary {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-complete {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .completeness-bar {
+            display: inline-block;
+            width: 100px;
+            height: 8px;
+            background: #e8ecf1;
+            border-radius: 4px;
+            overflow: hidden;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+        }
+
+        .completeness-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .endpoint-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e8ecf1;
+            transition: border-color 0.3s;
+        }
+
+        .endpoint-card:hover {
+            border-color: #46bffb;
+        }
+
+        .endpoint-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #125c9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .endpoint-description {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .endpoint-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .endpoint-metric {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .endpoint-metric-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .endpoint-metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #125c9b;
+        }
+
+        .success-criteria {
+            background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #10b981;
+        }
+
+        .success-criteria-label {
+            font-weight: 600;
+            color: #065f46;
+            margin-bottom: 0.25rem;
+        }
+
+        .success-criteria-value {
+            color: #047857;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .comparison-table th {
+            background: #f8fafc;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e8ecf1;
+        }
+
+        .comparison-table td {
+            padding: 0.875rem 1rem;
+            border-bottom: 1px solid #e8ecf1;
+        }
+
+        .comparison-arrow {
+            color: #46bffb;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-top: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 1.5rem;
+            z-index: 2;
+        }
+
+        .timeline-marker.complete {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .timeline-marker.current {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: #125c9b;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -40px;
+            width: 2px;
+            background: #e8ecf1;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: #80d4ff;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e8ecf1;
+        }
+
+        .stat-box-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #125c9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tab-container {
+            margin-top: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e8ecf1;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            color: #125c9b;
+        }
+
+        .tab.active {
+            color: #125c9b;
+            border-bottom-color: #46bffb;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .cohort-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Phase 2 External Validation Study</h1>
+            <div class="subtitle">Retrospective Multi-Center Validation Across 12 US Sites</div>
+            <div class="study-info">
+                <div class="study-badge">Study ID: CA-AGENTS-VAL-PHASE2</div>
+                <div class="study-badge">Timeline: Q1 2026 - Q4 2026</div>
+                <div class="study-badge">0% Data Acquired</div>
+                <div class="study-badge">5,000 Target Patients</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-title">🎯 Multi-Center Retrospective External Validation</div>
+            <p style="font-size: 1.1rem; opacity: 0.95;">Validating Phase 1 findings across diverse US patient populations and healthcare settings</p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-label">Total Target Enrollment</div>
+                    <div class="hero-stat-value">5,000</div>
+                    <div class="hero-stat-detail">Patients across 5 cohorts</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-label">Study Sites</div>
+                    <div class="hero-stat-value">12</div>
+                    <div class="hero-stat-detail">Multi-center US locations</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-label">Data Elements</div>
+                    <div class="hero-stat-value">179</div>
+                    <div class="hero-stat-detail">Comprehensive data collection</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-label">Endpoints</div>
+                    <div class="hero-stat-value">39</div>
+                    <div class="hero-stat-detail">19 Primary + 20 Secondary</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Progress -->
+        <div class="progress-section">
+            <div class="progress-header">📊 Overall Enrollment Progress</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="overallProgress" style="width: 0%;">0%</div>
+            </div>
+            <div class="progress-details">
+                <span><strong>Current:</strong> 0 patients enrolled</span>
+                <span><strong>Target:</strong> 5,000 patients</span>
+                <span><strong>Remaining:</strong> 5,000 patients</span>
+            </div>
+        </div>
+
+        <!-- Cohorts Overview -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🔬</div>
+                <div class="section-title">Five Validation Cohorts</div>
+            </div>
+
+            <div class="cohort-grid">
+                <!-- Cohort 1: Echo -->
+                <div class="cohort-card">
+                    <div class="cohort-name">1. Echocardiography Cohort</div>
+                    <div class="cohort-description">AI echo analysis validation across 12 sites</div>
+                    <div class="cohort-stats">
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Target</div>
+                            <div class="cohort-stat-value">1,500</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Current</div>
+                            <div class="cohort-stat-value">0</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Data Elements</div>
+                            <div class="cohort-stat-value">27</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Endpoints</div>
+                            <div class="cohort-stat-value">7</div>
+                        </div>
+                    </div>
+                    <div class="cohort-progress">
+                        <div class="cohort-progress-fill" style="width: 0%;">0.0%</div>
+                    </div>
+                </div>
+
+                <!-- Cohort 2: ECG -->
+                <div class="cohort-card">
+                    <div class="cohort-name">2. ECG Analysis Cohort</div>
+                    <div class="cohort-description">12-lead ECG rhythm and STEMI detection validation</div>
+                    <div class="cohort-stats">
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Target</div>
+                            <div class="cohort-stat-value">2,000</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Current</div>
+                            <div class="cohort-stat-value">0</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Data Elements</div>
+                            <div class="cohort-stat-value">30</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Endpoints</div>
+                            <div class="cohort-stat-value">8</div>
+                        </div>
+                    </div>
+                    <div class="cohort-progress">
+                        <div class="cohort-progress-fill" style="width: 0%;">0.0%</div>
+                    </div>
+                </div>
+
+                <!-- Cohort 3: CAD -->
+                <div class="cohort-card">
+                    <div class="cohort-name">3. CAD Detection Cohort</div>
+                    <div class="cohort-description">Coronary artery disease detection vs angiography</div>
+                    <div class="cohort-stats">
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Target</div>
+                            <div class="cohort-stat-value">600</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Current</div>
+                            <div class="cohort-stat-value">0</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Data Elements</div>
+                            <div class="cohort-stat-value">41</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Endpoints</div>
+                            <div class="cohort-stat-value">8</div>
+                        </div>
+                    </div>
+                    <div class="cohort-progress">
+                        <div class="cohort-progress-fill" style="width: 0%;">0.0%</div>
+                    </div>
+                </div>
+
+                <!-- Cohort 4: Risk -->
+                <div class="cohort-card">
+                    <div class="cohort-name">4. Risk Stratification Cohort</div>
+                    <div class="cohort-description">Primary prevention with 12-month MACE outcomes</div>
+                    <div class="cohort-stats">
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Target</div>
+                            <div class="cohort-stat-value">1,000</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Current</div>
+                            <div class="cohort-stat-value">0</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Data Elements</div>
+                            <div class="cohort-stat-value">41</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Endpoints</div>
+                            <div class="cohort-stat-value">8</div>
+                        </div>
+                    </div>
+                    <div class="cohort-progress">
+                        <div class="cohort-progress-fill" style="width: 0%;">0.0%</div>
+                    </div>
+                </div>
+
+                <!-- Cohort 5: Longitudinal -->
+                <div class="cohort-card">
+                    <div class="cohort-name">5. Longitudinal Monitoring Cohort</div>
+                    <div class="cohort-description">Time-series event prediction in high-risk patients</div>
+                    <div class="cohort-stats">
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Target</div>
+                            <div class="cohort-stat-value">1,000</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Current</div>
+                            <div class="cohort-stat-value">0</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Data Elements</div>
+                            <div class="cohort-stat-value">40</div>
+                        </div>
+                        <div class="cohort-stat">
+                            <div class="cohort-stat-label">Endpoints</div>
+                            <div class="cohort-stat-value">10</div>
+                        </div>
+                    </div>
+                    <div class="cohort-progress">
+                        <div class="cohort-progress-fill" style="width: 0%;">0.0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Elements Summary -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📋</div>
+                <div class="section-title">Data Elements Summary</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-box-value">179</div>
+                    <div class="stat-box-label">Total Data Elements</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value">128</div>
+                    <div class="stat-box-label">Required Elements</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value">51</div>
+                    <div class="stat-box-label">Optional Elements</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value">87.6%</div>
+                    <div class="stat-box-label">Avg. Completeness</div>
+                </div>
+            </div>
+
+            <table class="data-elements-table">
+                <thead>
+                    <tr>
+                        <th>Cohort</th>
+                        <th>Demographics</th>
+                        <th>Clinical History</th>
+                        <th>Diagnostic</th>
+                        <th>Laboratory</th>
+                        <th>Imaging</th>
+                        <th>Outcomes</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Echocardiography</strong></td>
+                        <td>6</td>
+                        <td>6</td>
+                        <td>0</td>
+                        <td>3</td>
+                        <td>10</td>
+                        <td>2</td>
+                        <td><strong>27</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>ECG Analysis</strong></td>
+                        <td>4</td>
+                        <td>6</td>
+                        <td>13</td>
+                        <td>3</td>
+                        <td>0</td>
+                        <td>4</td>
+                        <td><strong>30</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CAD Detection</strong></td>
+                        <td>5</td>
+                        <td>9</td>
+                        <td>6</td>
+                        <td>10</td>
+                        <td>0</td>
+                        <td>11</td>
+                        <td><strong>41</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risk Stratification</strong></td>
+                        <td>5</td>
+                        <td>10</td>
+                        <td>7</td>
+                        <td>9</td>
+                        <td>0</td>
+                        <td>10</td>
+                        <td><strong>41</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Longitudinal</strong></td>
+                        <td>5</td>
+                        <td>8</td>
+                        <td>8</td>
+                        <td>7</td>
+                        <td>0</td>
+                        <td>12</td>
+                        <td><strong>40</strong></td>
+                    </tr>
+                    <tr style="background: #f8fafc; font-weight: 700;">
+                        <td><strong>TOTAL</strong></td>
+                        <td>25</td>
+                        <td>39</td>
+                        <td>34</td>
+                        <td>32</td>
+                        <td>10</td>
+                        <td>39</td>
+                        <td><strong>179</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="chart-container">
+                <canvas id="dataElementsChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Detailed Cohort Information with Tabs -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <div class="section-title">Detailed Cohort Specifications</div>
+            </div>
+
+            <div class="tab-container">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('echo', event)">Echocardiography</button>
+                    <button class="tab" onclick="showTab('ecg', event)">ECG Analysis</button>
+                    <button class="tab" onclick="showTab('cad', event)">CAD Detection</button>
+                    <button class="tab" onclick="showTab('risk', event)">Risk Stratification</button>
+                    <button class="tab" onclick="showTab('longitudinal', event)">Longitudinal</button>
+                </div>
+
+                <!-- Echo Tab -->
+                <div id="echo" class="tab-content active">
+                    <h3 style="color: #125c9b; margin-bottom: 1rem;">Echocardiography Cohort (1,500 patients)</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Retrospective validation of AI echocardiography analysis across 12 sites. Comparing AI-calculated ejection fraction and wall motion assessment against expert cardiologist interpretations.</p>
+                    
+                    <h4 style="color: #125c9b; margin-bottom: 1rem;">Primary Endpoints</h4>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">1. EF Correlation</div>
+                        <div class="endpoint-description">Correlation between AI-calculated EF and expert-measured EF using Pearson correlation coefficient</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">r = 0.96</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">r ≥ 0.90</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">r ≥ 0.90 (non-inferiority to Phase 1: r=0.96)</div>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">2. EF Mean Absolute Error</div>
+                        <div class="endpoint-description">Mean absolute error in ejection fraction calculation</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">±3.2%</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">≤5.0%</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">MAE ≤ 5% (non-inferiority margin of -1.8%)</div>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">3. Clinical Agreement</div>
+                        <div class="endpoint-description">Agreement on EF category (normal ≥50%, reduced <40%, borderline 40-49%)</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">κ = 0.91</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">κ ≥ 0.85</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">Cohen's kappa ≥ 0.85</div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Key Data Elements (27 total)</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Key Elements</th>
+                                <th>Required</th>
+                                <th>Completeness</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Demographics (6)</td>
+                                <td>Age, Gender, Race, BMI, Height, Weight</td>
+                                <td><span class="badge badge-required">Required</span></td>
+                                <td>95-100%</td>
+                            </tr>
+                            <tr>
+                                <td>Imaging (10)</td>
+                                <td>LVEF (expert), Wall motion, LV volumes, LA size, RV function</td>
+                                <td><span class="badge badge-required">Required</span></td>
+                                <td>85-98%</td>
+                            </tr>
+                            <tr>
+                                <td>Clinical History (6)</td>
+                                <td>Prior MI, HF, HTN, DM, CAD, Valvular disease</td>
+                                <td><span class="badge badge-required">Required</span></td>
+                                <td>90-95%</td>
+                            </tr>
+                            <tr>
+                                <td>Laboratory (3)</td>
+                                <td>BNP, Troponin, Creatinine</td>
+                                <td><span class="badge badge-optional">Optional</span></td>
+                                <td>50-80%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ECG Tab -->
+                <div id="ecg" class="tab-content">
+                    <h3 style="color: #125c9b; margin-bottom: 1rem;">ECG Analysis Cohort (2,000 patients)</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Multi-center validation of AI ECG interpretation for rhythm classification and STEMI detection across diverse US populations.</p>
+                    
+                    <h4 style="color: #125c9b; margin-bottom: 1rem;">Primary Endpoints</h4>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">1. Overall Accuracy</div>
+                        <div class="endpoint-description">Diagnostic accuracy across all rhythm classifications</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">97.3%</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">≥95.0%</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">≥95% accuracy (non-inferiority margin: -2.3%)</div>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">2. STEMI Sensitivity</div>
+                        <div class="endpoint-description">Critical: Sensitivity for detecting ST-elevation myocardial infarction</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">94.7%</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">≥92.0%</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">≥92% sensitivity (life-threatening condition)</div>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">3. Atrial Fibrillation Sensitivity</div>
+                        <div class="endpoint-description">Sensitivity for detecting atrial fibrillation</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">96.4%</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">≥94.0%</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">≥94% sensitivity</div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Condition Distribution (2,000 ECGs)</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Condition</th>
+                                <th>Target N</th>
+                                <th>Percentage</th>
+                                <th>Phase 1 Performance</th>
+                                <th>Phase 2 Target</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Normal Sinus Rhythm</td>
+                                <td>400</td>
+                                <td>20%</td>
+                                <td>98.1%</td>
+                                <td>≥95%</td>
+                            </tr>
+                            <tr>
+                                <td>Atrial Fibrillation</td>
+                                <td>300</td>
+                                <td>15%</td>
+                                <td>96.4%</td>
+                                <td>≥94%</td>
+                            </tr>
+                            <tr>
+                                <td>STEMI</td>
+                                <td>200</td>
+                                <td>10%</td>
+                                <td>94.7%</td>
+                                <td>≥92%</td>
+                            </tr>
+                            <tr>
+                                <td>Bundle Branch Block</td>
+                                <td>200</td>
+                                <td>10%</td>
+                                <td>95.2%</td>
+                                <td>≥93%</td>
+                            </tr>
+                            <tr>
+                                <td>Ventricular Tachycardia</td>
+                                <td>100</td>
+                                <td>5%</td>
+                                <td>95.8%</td>
+                                <td>≥93%</td>
+                            </tr>
+                            <tr>
+                                <td>Other Conditions</td>
+                                <td>800</td>
+                                <td>40%</td>
+                                <td>Variable</td>
+                                <td>≥90%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CAD Tab -->
+                <div id="cad" class="tab-content">
+                    <h3 style="color: #125c9b; margin-bottom: 1rem;">CAD Detection Cohort (600 patients)</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Validation of AI-based coronary artery disease detection compared against invasive coronary angiography gold standard.</p>
+                    
+                    <h4 style="color: #125c9b; margin-bottom: 1rem;">Primary Endpoints (4)</h4>
+                    
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Phase 1 Performance</th>
+                                <th class="comparison-arrow">→</th>
+                                <th>Phase 2 Target</th>
+                                <th>Success Criteria</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Overall Accuracy</strong></td>
+                                <td>94.2%</td>
+                                <td class="comparison-arrow">→</td>
+                                <td>≥92.0%</td>
+                                <td>Non-inferiority margin: -2.2%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sensitivity</strong></td>
+                                <td>92.8%</td>
+                                <td class="comparison-arrow">→</td>
+                                <td>≥90.0%</td>
+                                <td>Detect significant CAD (≥50% stenosis)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Specificity</strong></td>
+                                <td>95.1%</td>
+                                <td class="comparison-arrow">→</td>
+                                <td>≥93.0%</td>
+                                <td>Rule out CAD accurately</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AUC-ROC</strong></td>
+                                <td>0.96</td>
+                                <td class="comparison-arrow">→</td>
+                                <td>≥0.93</td>
+                                <td>Excellent discrimination</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Risk Stratification Distribution</h4>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-box-value">200</div>
+                            <div class="stat-box-label">Low Risk (33%)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value">250</div>
+                            <div class="stat-box-label">Intermediate (42%)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value">150</div>
+                            <div class="stat-box-label">High Risk (25%)</div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Key Data Elements (41 total)</h4>
+                    <p style="color: #64748b; margin-bottom: 1rem;">Comprehensive clinical, laboratory, and diagnostic data collection:</p>
+                    <ul style="color: #64748b; line-height: 2;">
+                        <li><strong>Clinical History (9):</strong> Chest pain characteristics, exercise-induced symptoms, cardiac risk factors</li>
+                        <li><strong>Diagnostic Data (6):</strong> Baseline ECG, stress test results, METs achieved, exercise-induced angina</li>
+                        <li><strong>Laboratory (10):</strong> Complete lipid panel, glucose, renal function, biomarkers</li>
+                        <li><strong>Gold Standard (11):</strong> Angiography results, stenosis severity, SYNTAX score, CAD-RADS</li>
+                    </ul>
+                </div>
+
+                <!-- Risk Tab -->
+                <div id="risk" class="tab-content">
+                    <h3 style="color: #125c9b; margin-bottom: 1rem;">Risk Stratification Cohort (1,000 patients)</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Primary prevention cardiovascular risk prediction with prospective 12-month MACE outcome assessment.</p>
+                    
+                    <h4 style="color: #125c9b; margin-bottom: 1rem;">Primary Endpoints</h4>
+                    
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">1. AUC-ROC for MACE Prediction</div>
+                        <div class="endpoint-description">Discrimination for 12-month major adverse cardiac events</div>
+                        <div class="endpoint-metrics">
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 1</div>
+                                <div class="endpoint-metric-value">0.89</div>
+                            </div>
+                            <div class="endpoint-metric">
+                                <div class="endpoint-metric-label">Phase 2 Target</div>
+                                <div class="endpoint-metric-value">≥0.85</div>
+                            </div>
+                        </div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">AUC ≥0.85 (excellent discrimination maintained)</div>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-card">
+                        <div class="endpoint-name">2. Model Calibration</div>
+                        <div class="endpoint-description">Agreement between predicted and observed event rates</div>
+                        <div class="success-criteria">
+                            <div class="success-criteria-label">Success Criteria:</div>
+                            <div class="success-criteria-value">Hosmer-Lemeshow test p > 0.05 (well-calibrated model)</div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">12-Month Outcome Events</h4>
+                    <p style="color: #64748b; margin-bottom: 1rem;">Composite MACE definition includes:</p>
+                    <ul style="color: #64748b; line-height: 2;">
+                        <li>Cardiovascular death</li>
+                        <li>Myocardial infarction</li>
+                        <li>Stroke</li>
+                        <li>Heart failure hospitalization</li>
+                        <li>Coronary revascularization (PCI/CABG)</li>
+                        <li>Unstable angina requiring hospitalization</li>
+                    </ul>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Risk Category Distribution (1,000 patients)</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Risk Category</th>
+                                <th>Target N</th>
+                                <th>Percentage</th>
+                                <th>Expected 12-mo MACE Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Very Low</td>
+                                <td>150</td>
+                                <td>15%</td>
+                                <td>&lt;1%</td>
+                            </tr>
+                            <tr>
+                                <td>Low</td>
+                                <td>250</td>
+                                <td>25%</td>
+                                <td>1-3%</td>
+                            </tr>
+                            <tr>
+                                <td>Intermediate</td>
+                                <td>300</td>
+                                <td>30%</td>
+                                <td>3-7%</td>
+                            </tr>
+                            <tr>
+                                <td>High</td>
+                                <td>200</td>
+                                <td>20%</td>
+                                <td>7-12%</td>
+                            </tr>
+                            <tr>
+                                <td>Very High</td>
+                                <td>100</td>
+                                <td>10%</td>
+                                <td>&gt;12%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Longitudinal Tab -->
+                <div id="longitudinal" class="tab-content">
+                    <h3 style="color: #125c9b; margin-bottom: 1rem;">Longitudinal Monitoring Cohort (1,000 patients)</h3>
+                    <p style="color: #64748b; margin-bottom: 1.5rem;">Time-series prediction of cardiac events in high-risk patients with continuous monitoring data.</p>
+                    
+                    <h4 style="color: #125c9b; margin-bottom: 1rem;">Primary Endpoints (4)</h4>
+                    
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Phase 1</th>
+                                <th>Phase 2 Target</th>
+                                <th>Clinical Significance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>HF Exacerbation Sensitivity (7-day)</strong></td>
+                                <td>86.7%</td>
+                                <td>≥84.0%</td>
+                                <td>Early intervention opportunity</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Specificity</strong></td>
+                                <td>N/A</td>
+                                <td>≥80.0%</td>
+                                <td>Minimize false alarms</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Positive Predictive Value</strong></td>
+                                <td>N/A</td>
+                                <td>≥30.0%</td>
+                                <td>Actionable predictions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prediction Lead Time</strong></td>
+                                <td>N/A</td>
+                                <td>≥3 days</td>
+                                <td>Time for clinical intervention</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Prediction Windows Performance</h4>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-box-value">89.4%</div>
+                            <div class="stat-box-label">24-Hour Prediction</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value">86.7%</div>
+                            <div class="stat-box-label">7-Day Prediction (Primary)</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value">84.3%</div>
+                            <div class="stat-box-label">30-Day Prediction</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-box-value">81.8%</div>
+                            <div class="stat-box-label">90-Day Prediction</div>
+                        </div>
+                    </div>
+
+                    <h4 style="color: #125c9b; margin: 2rem 0 1rem;">Patient Population Distribution</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Cohort</th>
+                                <th>N</th>
+                                <th>Percentage</th>
+                                <th>Monitoring Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Heart Failure (Any Class)</td>
+                                <td>500</td>
+                                <td>50%</td>
+                                <td>HF exacerbation, decompensation</td>
+                            </tr>
+                            <tr>
+                                <td>Post-MI (within 6 months)</td>
+                                <td>300</td>
+                                <td>30%</td>
+                                <td>Recurrent MI, arrhythmia</td>
+                            </tr>
+                            <tr>
+                                <td>High-Risk Pregnancy</td>
+                                <td>200</td>
+                                <td>20%</td>
+                                <td>Peripartum cardiomyopathy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 1 → Phase 2 Comparison -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📊</div>
+                <div class="section-title">Phase 1 → Phase 2 Performance Targets</div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Cohort</th>
+                        <th>Metric</th>
+                        <th>Phase 1 (Single-Center)</th>
+                        <th class="comparison-arrow">→</th>
+                        <th>Phase 2 Target (Multi-Center)</th>
+                        <th>Non-Inferiority Margin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3"><strong>Echo</strong></td>
+                        <td>EF Correlation</td>
+                        <td>r = 0.96</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥0.90</td>
+                        <td>-0.06</td>
+                    </tr>
+                    <tr>
+                        <td>MAE</td>
+                        <td>±3.2%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≤5.0%</td>
+                        <td>+1.8%</td>
+                    </tr>
+                    <tr>
+                        <td>Agreement (κ)</td>
+                        <td>0.91</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥0.85</td>
+                        <td>-0.06</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>ECG</strong></td>
+                        <td>Overall Accuracy</td>
+                        <td>97.3%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥95.0%</td>
+                        <td>-2.3%</td>
+                    </tr>
+                    <tr>
+                        <td>STEMI Sensitivity</td>
+                        <td>94.7%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥92.0%</td>
+                        <td>-2.7%</td>
+                    </tr>
+                    <tr>
+                        <td>AF Sensitivity</td>
+                        <td>96.4%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥94.0%</td>
+                        <td>-2.4%</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="4"><strong>CAD</strong></td>
+                        <td>Accuracy</td>
+                        <td>94.2%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥92.0%</td>
+                        <td>-2.2%</td>
+                    </tr>
+                    <tr>
+                        <td>Sensitivity</td>
+                        <td>92.8%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥90.0%</td>
+                        <td>-2.8%</td>
+                    </tr>
+                    <tr>
+                        <td>Specificity</td>
+                        <td>95.1%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥93.0%</td>
+                        <td>-2.1%</td>
+                    </tr>
+                    <tr>
+                        <td>AUC-ROC</td>
+                        <td>0.96</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥0.93</td>
+                        <td>-0.03</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><strong>Risk</strong></td>
+                        <td>AUC-ROC (MACE)</td>
+                        <td>0.89</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥0.85</td>
+                        <td>-0.04</td>
+                    </tr>
+                    <tr>
+                        <td>Accuracy</td>
+                        <td>88.4%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥85.0%</td>
+                        <td>-3.4%</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="2"><strong>Longitudinal</strong></td>
+                        <td>HF Exacerbation (7d)</td>
+                        <td>86.7%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥84.0%</td>
+                        <td>-2.7%</td>
+                    </tr>
+                    <tr>
+                        <td>MI Risk (30d AUC)</td>
+                        <td>84.3%</td>
+                        <td class="comparison-arrow">→</td>
+                        <td>≥82.0%</td>
+                        <td>-2.3%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 1.5rem; color: #64748b; font-style: italic;">
+                * All Phase 2 targets set with conservative -3% non-inferiority margins to account for multi-center variability while maintaining clinical significance
+            </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">📅</div>
+                <div class="section-title">Study Timeline & Milestones</div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker current">⏳</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q1 2026: Study Initiation (Current)</div>
+                        <div class="timeline-description">IRB approvals, site activation, protocol finalization, data collection planning</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q2 2026: Data Extraction Begins</div>
+                        <div class="timeline-description">First site data extraction initiation, establish data flow protocols</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q2-Q3 2026: Enrollment Progress</div>
+                        <div class="timeline-description">Continuous retrospective data acquisition across all 12 sites: Target 50% by Q3 2026</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q4 2026: 100% Data Acquisition</div>
+                        <div class="timeline-description">Complete all 5,000 records, finalize data extraction and quality checks</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q1 2027: Database Lock & Analysis</div>
+                        <div class="timeline-description">Data validation complete, lock database, begin statistical analysis</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q2 2027: Results & Manuscript</div>
+                        <div class="timeline-description">Complete analysis, prepare manuscript, conference presentation</div>
+                    </div>
+                    <div class="timeline-line"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Q3-Q4 2027: FDA Submission & Publication</div>
+                        <div class="timeline-description">FDA 510(k) submission with Phase 1+2 data, manuscript publication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Criteria -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">✅</div>
+                <div class="section-title">Overall Success Criteria</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem;">
+                <div style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); padding: 2rem; border-radius: 12px; border-left: 5px solid #10b981;">
+                    <h3 style="color: #065f46; margin-bottom: 1rem;">Primary Success Criteria</h3>
+                    <p style="color: #047857; margin-bottom: 0.5rem;"><strong>All 5 Must Be Met:</strong></p>
+                    <ul style="color: #047857; line-height: 2;">
+                        <li>Overall accuracy ≥85% across all conditions</li>
+                        <li>Critical diagnosis recall ≥90%</li>
+                        <li>Enrollment ≥4,500/5,000 patients (90%)</li>
+                        <li>Data completeness ≥90% for primary endpoints</li>
+                        <li>Zero serious adverse events from AI</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 2rem; border-radius: 12px; border-left: 5px solid #3b82f6;">
+                    <h3 style="color: #1e40af; margin-bottom: 1rem;">Secondary Success Criteria</h3>
+                    <p style="color: #1e3a8a; margin-bottom: 0.5rem;"><strong>≥3 of 5 Must Be Met:</strong></p>
+                    <ul style="color: #1e3a8a; line-height: 2;">
+                        <li>Superiority to standard care on diagnostic accuracy</li>
+                        <li>Processing time <5 minutes (workflow integration)</li>
+                        <li>Clinician satisfaction score >7.5/10</li>
+                        <li>Positive cost-effectiveness ratio</li>
+                        <li>No clinically significant subgroup disparities</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #125c9b 0%, #46bffb 100%); color: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; text-align: center;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Go/No-Go Decision</h3>
+                <p style="font-size: 1.1rem; opacity: 0.95;">Upon meeting all primary criteria and ≥3 secondary criteria:<br>
+                <strong>PROCEED TO FDA 510(k) SUBMISSION (Q2 2026)</strong></p>
+            </div>
+        </div>
+
+        <!-- Study Sites -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon">🏥</div>
+                <div class="section-title">12 Multi-Center Study Sites</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                <div class="stat-box">
+                    <div class="stat-box-label">Academic Centers</div>
+                    <div class="stat-box-value">6</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Community Hospitals</div>
+                    <div class="stat-box-value">4</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-label">Women's Health Centers</div>
+                    <div class="stat-box-value">2</div>
+                </div>
+            </div>
+
+            <p style="margin-top: 1.5rem; color: #64748b;">
+                Participating sites represent diverse geographic regions, patient demographics, and practice settings across the United States, ensuring external validity and generalizability of Phase 2 findings.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">Cardio AI Phase 2 External Validation</div>
+            <div style="opacity: 0.8; margin-bottom: 1rem;">Study ID: CA-AGENTS-VAL-PHASE2 | Retrospective Multi-Center Validation</div>
+            <div class="footer-links">
+                <a href="https://cardioailive-home-page.vercel.app/">Home</a>
+                <a href="https://cardioai-tech-explorer.vercel.app/">Technology</a>
+                <a href="https://cardioai-services-page.vercel.app/">Services</a>
+                <a href="https://cardioai-privacy.vercel.app/">Privacy</a>
+                <a href="https://cardioai-security.vercel.app/">Security</a>
+            </div>
+            <div style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.7;">
+                © 2025 Cardio AI. All rights reserved. | <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cab9bfbabaa5b8be8aa9abb8aea3a5aba3a6a3bcafe4a9a5a7">[email&#160;protected]</a> | +1 614-967-8728
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Animate progress bar
+        setTimeout(() => {
+            document.getElementById('overallProgress').style.width = '0%';
+            document.getElementById('overallProgress').textContent = '0%';
+        }, 500);
+
+        // Tab switching
+        function showTab(tabId, event) {
+            // Prevent default if event exists
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Set active class on clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            } else {
+                // Fallback: find and activate the corresponding tab button
+                document.querySelectorAll('.tab').forEach(tab => {
+                    if (tab.getAttribute('onclick').includes(tabId)) {
+                        tab.classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Data Elements Chart
+        const dataCtx = document.getElementById('dataElementsChart').getContext('2d');
+        new Chart(dataCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Demographics', 'Clinical History', 'Diagnostic', 'Laboratory', 'Imaging', 'Outcomes'],
+                datasets: [{
+                    label: 'Number of Data Elements',
+                    data: [25, 39, 34, 32, 10, 39],
+                    backgroundColor: [
+                        'rgba(70, 191, 251, 0.8)',
+                        'rgba(18, 92, 155, 0.8)',
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(245, 158, 11, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(139, 92, 246, 0.8)'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Elements',
+                            font: { size: 14, weight: 'bold' }
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Data Elements Distribution Across All 5 Cohorts (Total: 179)',
